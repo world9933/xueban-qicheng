@@ -2,6 +2,16 @@
 
 **一台可以放下手机继续用的专注计时器。** 在 Android 端安排复习任务，把清单同步到桌面终端。放下手机后，仍能在触摸屏上选题、计时、暂停和结束。手机重新连接时，再把这一轮的结果带回 App。
 
+### [▶ 观看实机演示 · 1 分 54 秒](https://world9933.github.io/xueban-qicheng/)
+
+[![点击播放团队参赛演示，手机 App 与桌面终端同框](docs/poster.jpg)](https://world9933.github.io/xueban-qicheng/)
+
+团队参赛演示中可以看到手机与终端同步任务、抽屉开合、专注计时和学习记录回传。视频展示的是参赛时的实物，仓库中的 V3 前面板修订仍待试装。
+
+[同步任务 00:38](https://world9933.github.io/xueban-qicheng/#t=38) · [收起手机与计时 01:00](https://world9933.github.io/xueban-qicheng/#t=60) · [查看完成记录 01:33](https://world9933.github.io/xueban-qicheng/#t=93) · [下载 MP4](https://world9933.github.io/xueban-qicheng/demo.mp4)
+
+### 项目资料
+
 [Android 应用](android) · [ESP32-S3 固件](firmware) · [外壳与打印工程](mechanical) · [构建和验证](docs/build.md)
 
 | 桌面终端 · 选中任务 | 专注进行中 |
