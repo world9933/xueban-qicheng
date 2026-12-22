@@ -1,0 +1,13 @@
+menu "StudyPal stage 04"
+
+config FOCUS_STAGE04_TEST_SEED
+    bool "Seed the stage 04 focus queue"
+    default n
+    help
+        Add the two fixed Chinese test tasks only when the persistent queue is empty.
+
+config FOCUS_PROTOCOL_TEST_UART
+    bool "Enable isolated FOCUS_V1 protocol test UART"
+    default n
+
+endmenu

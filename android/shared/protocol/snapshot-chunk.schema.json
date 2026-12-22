@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:studypal:protocol:1:snapshot-chunk",
+  "type":"object",
+  "required":["snapshotId","revision","lastEventSeq","partIndex","partCount","totalBytes","sha256","data"],
+  "properties":{
+    "snapshotId":{"type":"string","format":"uuid"},"revision":{"type":"integer","minimum":0},"lastEventSeq":{"type":"integer","minimum":0},
+    "partIndex":{"type":"integer","minimum":0,"maximum":4095},"partCount":{"type":"integer","minimum":1,"maximum":4096},
+    "totalBytes":{"type":"integer","minimum":1,"maximum":8388608},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "data":{"type":"string","contentEncoding":"base64","maxLength":7000}
+  },"additionalProperties":false
+}

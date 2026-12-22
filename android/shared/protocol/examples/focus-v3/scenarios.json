@@ -1,0 +1,39 @@
+{
+  "pagination": {
+    "pending0": {"request":"03-completions-empty.request.json","result":"03-completions-empty.result.json","expectedCount":0,"more":false},
+    "pending10": {"source":"06-completions-second-page.result.json","expectedCount":10,"more":false},
+    "pending20BeforeAck": {"first":"04-completions-first-page.result.json","second":"06-completions-second-page.result.json","expectedCounts":[10,10],"expectedMore":[true,false]},
+    "repeatBeforeAck": {"source":"04-completions-first-page.result.json","expected":"same-event-ids-in-same-order"},
+    "afterFirstAck": {"ack":"05-ack-first-page.request.json","next":"06-completions-second-page.result.json"}
+  },
+  "capacity": {"before":20,"appendOrdinal":21,"outcome":"COMPLETION_QUEUE_FULL","preserveExisting":true},
+  "requestIdempotency": {
+    "source":"04-completions-first-page.result.json#/payload/items/0",
+    "sameEventIdSameContent":"REPLAY_SAVED_RECEIPT",
+    "sameEventIdDifferentField":{"field":"completionVersion","value":1,"outcome":"TASK_COMPLETION_ID_CONFLICT","storeAck":false}
+  },
+  "receiptIdempotency": {
+    "original":"05-ack-first-page.request.json#/payload/receipts/0",
+    "identicalReplay":"07-ack-identical-replay.request.json#/payload/receipts/0",
+    "identicalOutcome":"ACKNOWLEDGED",
+    "differentReplay":"08-ack-conflicting-replay.request.json#/payload/receipts/0",
+    "differentOutcome":"TASK_COMPLETION_ACK_CONFLICT"
+  },
+  "receiptMessageBoundary": {
+    "valid":"10-ack-utf8-boundary.request.json#/payload/receipts/0/message",
+    "validUtf8Bytes":191,
+    "appendAscii":"!",
+    "invalidUtf8Bytes":192,
+    "invalidOutcome":"INVALID_TASK_COMPLETION_ACK"
+  },
+  "compatibility": {
+    "oldAppAgainstNewFirmware": {"negotiates":false,"deviceCompletionUiEnabled":false},
+    "newAppAgainstOldFirmware": {
+      "hello":"legacy-hello-no-capability.result.json",
+      "capabilityDefault":false,
+      "commandTrace":["TIME_SYNC","GET_EVENTS","ACK_EVENTS","TASK_QUEUE_STAGE","TASK_QUEUE_COMMIT","GET_SESSION_STATE"],
+      "forbiddenCommands":["SET_CLIENT_CAPABILITIES","GET_TASK_COMPLETIONS","ACK_TASK_COMPLETIONS"]
+    }
+  },
+  "oversizedOldest": {"skip":false,"outcome":"MESSAGE_TOO_LARGE"}
+}

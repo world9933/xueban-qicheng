@@ -1,0 +1,5 @@
+{
+  "protocol":{"major":1,"minor":1},"messageId":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaa1008","type":"ERROR",
+  "deviceId":"11111111-1111-4111-8111-111111111111","worldId":"22222222-2222-4222-8222-222222222222","worldEpoch":1,
+  "payload":{"code":"TASK_COMPLETION_ACK_CONFLICT","detail":"The event id already has a different durable receipt","retryable":false}
+}

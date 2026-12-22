@@ -1,0 +1,5 @@
+{
+  "protocol":{"major":1,"minor":0},"messageId":"8a87755e-d22d-4f2b-92b0-a8a4e7b8e7b1","type":"WORLD_COMMAND",
+  "deviceId":"studypal-device-example","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,
+  "payload":{"commandId":"8a87755e-d22d-4f2b-92b0-a8a4e7b8e7b1","commandSeq":6,"controllerId":"2b65f89c-a95b-440c-a3b3-82ea774eb9c0","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,"expectedRevision":18,"rulesVersion":1,"kind":"START_BUILD","targetId":"greenhouse_l1"}
+}

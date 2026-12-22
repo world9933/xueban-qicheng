@@ -1,0 +1,28 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:studypal:protocol:1:world-command",
+  "type":"object",
+  "required":["commandId","commandSeq","controllerId","worldId","worldEpoch","expectedRevision","kind"],
+  "properties":{
+    "commandId":{"type":"string","format":"uuid"},
+    "commandSeq":{"type":"integer","minimum":1},
+    "controllerId":{"type":"string","minLength":1},
+    "worldId":{"type":"string","minLength":1},
+    "worldEpoch":{"type":"integer","minimum":1},
+    "expectedRevision":{"type":"integer","minimum":0},
+    "rulesVersion":{"const":1},
+    "kind":{"enum":["START_BUILD","SET_NEXT_PLANT","START_CRAFT","BUY_DECOR","APPLY_LAYOUT","EQUIP_PARTNER","RENAME_PARTNER","CLAIM_TASK_COMPLETION"]},
+    "targetId":{"type":["string","null"]},
+    "plotId":{"type":["string","null"]},
+    "partnerName":{"type":["string","null"],"maxLength":20},
+    "occurrenceId":{"type":["string","null"]},
+    "completionVersion":{"type":"integer","minimum":0},
+    "isLeaf":{"type":"boolean"},
+    "sourceDate":{"type":["string","null"],"format":"date"},
+    "placements":{"type":"array","items":{"type":"object","required":["instanceId","gridX","gridY","rotation"],"properties":{"instanceId":{"type":"string"},"gridX":{"type":"integer","minimum":0},"gridY":{"type":"integer","minimum":0},"rotation":{"enum":[0,90,180,270]}}}}
+  },
+  "allOf":[
+    {"if":{"properties":{"kind":{"const":"CLAIM_TASK_COMPLETION"}}},"then":{"required":["occurrenceId","completionVersion","isLeaf"],"properties":{"occurrenceId":{"type":"string"},"completionVersion":{"minimum":1},"isLeaf":{"const":true}}}},
+    {"if":{"properties":{"kind":{"const":"RENAME_PARTNER"}}},"then":{"required":["partnerName"],"properties":{"partnerName":{"type":"string","minLength":1,"maxLength":20}}}}
+  ]
+}

@@ -1,0 +1,16 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+**/build/
+**/node_modules/
+.kotlin/
+tools/art/contact-sheet.png
+/captures
+.externalNativeBuild
+.cxx
+.claude/settings.local.json
+/.qa-avd/
+**/__pycache__/

@@ -1,0 +1,1 @@
+{"protocol":{"major":1,"minor":1},"messageId":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbb0007","type":"ERROR","deviceId":"11111111-1111-4111-8111-111111111111","worldId":"22222222-2222-4222-8222-222222222222","worldEpoch":1,"payload":{"code":"TASK_HASH_MISMATCH","detail":"The queue SHA-256 does not match staged bytes","retryable":false}}

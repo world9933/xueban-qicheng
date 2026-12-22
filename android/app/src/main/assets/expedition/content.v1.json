@@ -1,0 +1,35 @@
+{
+  "rulesVersion":2,"contentVersion":1,"assetVersion":2,
+  "chapterName":"失联的信号","preparationSeconds":1200,"baseCapacity":3,"rackCapacity":4,
+  "collectionsPerRun":2,"longPressMillis":600,"retainedActions":256,"wireOffsets":[1,2,1,2,1],"signalStrongDistance":4,"signalMediumDistance":8,
+  "templates":[
+    {"id":"A","solution":[2,1,2,0,3,0],"pathCells":[0,3,4,1,2,5],"inputCell":0,"outputCell":5},
+    {"id":"B","solution":[1,2,1,3,0,3],"pathCells":[3,0,1,4,5,2],"inputCell":3,"outputCell":2}
+  ],
+  "recipes":[
+    {"equipment":"RACK","name":"扩展货架","cost":{"alloy":2},"description":"货仓从3格增加至4格，与探照灯共用一个装备槽。"},
+    {"equipment":"SEARCHLIGHT","name":"探照灯","cost":{"wire":1,"lens":1},"description":"可以进入暗区D，与货架共用一个装备槽。"},
+    {"equipment":"NAMEPLATE","name":"旅程铭牌","cost":{"alloy":1,"wire":1},"description":"固定展示在基地，不占装备槽，也不增加数值。"}
+  ],
+  "maps":[
+    {"id":1,"name":"废弃维修站","rows":["#########","#S..#..A#","#.#.#.#.#","#B#...#G#","#.#.#.#.#","#...C...#","#########"],
+     "goalPart":"动力总成","milestone":"POWER","story":"找到动力总成，修好停在废弃维修站的探索车。","completionText":"动力重新运转，探索车已经可以行驶。下一条线索指向风蚀河岸。",
+     "loot":{"A":{"materials":{"alloy":2}},"B":{"materials":{"wire":1}},"C":{"materials":{"lens":1}}},"wiringTemplate":"A","rotatablePathIndices":[1,2,3]},
+    {"id":2,"name":"风蚀河岸","rows":["#########","#S..M..A#","#.#MM.#.#","#B.GM...#","#.###.#.#","#C..#..D#","#########"],
+     "goalPart":"防滑履带组件","milestone":"TRACKS","story":"河水冲坏了旧路，泥地上留下深深的车辙。沿西岸寻找维护员留下的履带组件。","completionText":"防滑履带已安装，现在可以穿过泥地。信号在雾林中再次出现。",
+     "loot":{"A":{"materials":{"alloy":2}},"B":{"materials":{"wire":2}},"C":{"materials":{"lens":1}},"D":{"materials":{"alloy":1,"lens":1},"archive":"河岸维护员的笔记"}},"wiringTemplate":"B","rotatablePathIndices":[1,3,4]},
+    {"id":3,"name":"雾林中继站","rows":["#########","#S....#A#","#.###.#.#","#B.M..G.#","#.#.###.#","#C....MD#","#########"],
+     "goalPart":"定向天线","milestone":"ANTENNA","story":"恢复中继设备，找到失联信号的方向。","completionText":"定向天线展开，杂音里传来熟悉的呼唤。越接近信号塔，信号就越清晰。",
+     "loot":{"A":{"materials":{"alloy":2}},"B":{"materials":{"wire":1}},"C":{"materials":{"lens":2}},"D":{"materials":{"wire":1,"lens":1},"archive":"中继站最后一条工作记录"}},"wiringTemplate":"A","rotatablePathIndices":[0,1,2,4]},
+    {"id":4,"name":"沉默的信号塔","rows":["#########","#S.#...A#","#..#.##.#","#B...#G.#","#.##.#..#","#C...M.D#","#########"],
+     "goalPart":"信号耦合器","milestone":"TOWER","story":"依靠天线提示找到塔体，亲手恢复供能。","completionText":"信号塔点亮，迷雾散去。远方终于传来回复。",
+     "loot":{"A":{"materials":{"alloy":1}},"B":{"materials":{"wire":2}},"C":{"materials":{"lens":2}},"D":{"materials":{"alloy":1,"wire":1},"archive":"信号塔未发送的家书"}},"wiringTemplate":"B","rotatablePathIndices":[0,1,2,3,4]}
+  ],
+  "archiveTexts":{
+    "河岸维护员的笔记":"涨水后我把备用履带留在西岸。若有人来到这里，请沿干燥的小路找它。车辙会被雨抹去，但总有人记得回家的方向。",
+    "中继站最后一条工作记录":"今晚又听到了北方的呼叫。我把天线转向信号塔，留下最后一格电量。若你修好中继，请告诉那边：我们一直在听。",
+    "信号塔未发送的家书":"家里还亮着那盏小灯吗？这里的雾很浓，信号断了很久。我把想说的话留在塔里，盼下一位旅人帮它找到回家的路。"
+  },
+  "ending":"这里是北方观测站。我们收到你们的信号了，谢谢你们没有放弃。旅程纪念物已留在基地。",
+  "nextChapter":"后续章节尚未开放"
+}

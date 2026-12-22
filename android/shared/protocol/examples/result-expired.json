@@ -1,0 +1,5 @@
+{
+  "protocol":{"major":1,"minor":0},"messageId":"d676dad8-dab9-4858-bbba-fd717097b420","type":"COMMAND_STATUS",
+  "deviceId":"studypal-device-example","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,
+  "payload":{"known":true,"controllerHighWater":100,"result":{"commandSeq":6,"status":"REJECTED","code":"RESULT_EXPIRED","worldRevision":81,"eventSeq":195,"message":"旧结果已压缩，不会重新执行；请同步当前快照"}}
+}

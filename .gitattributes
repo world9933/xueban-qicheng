@@ -1,0 +1,13 @@
+* text=auto
+*.png binary
+*.webp binary
+*.jar binary
+*.stl binary
+*.glb binary
+*.3mf binary
+*.bat text eol=crlf
+gradlew text eol=lf
+firmware/components/lvgl/** linguist-vendored=true
+firmware/main/font_*.c linguist-generated=true
+firmware/main/ui_home_assets.c linguist-generated=true
+android/shared/art/** linguist-generated=true

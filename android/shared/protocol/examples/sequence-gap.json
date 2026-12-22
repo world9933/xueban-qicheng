@@ -1,0 +1,5 @@
+{
+  "protocol":{"major":1,"minor":0},"messageId":"b237ccbd-26f1-4a05-8ae4-d90a74ebc516","type":"COMMAND_RESULT",
+  "deviceId":"studypal-device-example","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,
+  "payload":{"commandSeq":9,"status":"REJECTED","code":"COMMAND_SEQ_GAP","worldRevision":18,"eventSeq":42,"message":"设备高水位为6，只接受序号7；本请求未受理，不推进高水位"}
+}

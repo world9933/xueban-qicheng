@@ -1,0 +1,7 @@
+{
+  "protocol":{"major":1,"minor":0},"messageId":"eb51e40f-c9ee-41f6-a0c5-a4c2853b27d1","type":"HELLO_RESULT",
+  "deviceId":"studypal-device-example","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,
+  "payload":{"protocolMajor":1,"protocolMinor":0,"firmwareVersion":"example-not-real-firmware","rulesVersion":1,"contentVersion":1,"assetVersion":1,
+    "deviceId":"studypal-device-example","worldId":"743411e5-46f1-4ce8-bad0-81095c6a58a6","worldEpoch":1,"worldRevision":18,"lastEventSeq":42,"firstAvailableEventSeq":1,"controllerHighWater":5,
+    "capabilities":{"timer":true,"lockControl":true,"drawerSensor":true,"lockFeedback":false,"screen":true,"sound":false,"vibration":false,"battery":false,"worldEngine":true,"maxTaskItems":50,"displayWidth":800,"displayHeight":480},"currentSession":{"phase":"IDLE","monotonicMillis":0}}
+}

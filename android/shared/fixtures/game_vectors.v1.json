@@ -1,0 +1,23 @@
+{
+  "schemaVersion":1,
+  "rulesVersion":1,
+  "contentVersion":1,
+  "note":"Device-side vectors. Currency and time are integers. Session updates contain cumulative seconds; final settles only the uncommitted delta. Compare business fields; event identifiers and revision count can differ across checkpoint partitioning.",
+  "vectors":[
+    {"id":"R01","steps":[{"seconds":30},{"seconds":30}],"expected":{"stardust":1,"totalEffectiveSeconds":60,"baseRemainderSeconds":0,"materials":0}},
+    {"id":"R02","steps":[{"seconds":1500,"locked":true,"targetReached":true}],"expected":{"stardust":30,"totalEffectiveSeconds":1500,"materials":1,"plotProgressSeconds":[600]}},
+    {"id":"R03_EARLY","steps":[{"seconds":1500,"locked":true}],"expected":{"stardust":25,"totalEffectiveSeconds":1500,"materials":1}},
+    {"id":"R03_UNLOCKED","steps":[{"seconds":1500,"targetReached":true}],"expected":{"stardust":25,"totalEffectiveSeconds":1500,"materials":1}},
+    {"id":"R05","steps":[{"sessionId":"same","seconds":1200,"plannedSeconds":1500,"final":false},{"sessionId":"same","seconds":1500,"plannedSeconds":1500}],"expected":{"stardust":25,"totalEffectiveSeconds":1500,"materials":1}},
+    {"id":"R09","steps":[{"seconds":1500}],"expected":{"stardust":25,"totalEffectiveSeconds":1500,"materials":1,"plotProgressSeconds":[600],"plotHarvests":[1]}},
+    {"id":"R10","plants":[{"plotId":"one","plantId":"light_sprout"},{"plotId":"two","plantId":"moon_mint"},{"plotId":"three","plantId":"crystal_fern"}],"steps":[{"seconds":3600}],"expected":{"stardust":60,"totalEffectiveSeconds":3600,"materials":11,"plotProgressSeconds":[0,0,900],"plotHarvests":[4,2,1]}},
+    {"id":"R11","plants":[{"plotId":"one","plantId":"light_sprout","progressSeconds":600,"nextPlantId":"moon_mint"}],"steps":[{"seconds":900}],"expected":{"stardust":15,"totalEffectiveSeconds":900,"materials":1,"plotProgressSeconds":[600],"plotIds":["moon_mint"]}},
+    {"id":"R12_R27","buildTargetId":"greenhouse_l1","steps":[{"seconds":1500}],"expected":{"stardust":25,"totalEffectiveSeconds":1500,"materials":1,"plotProgressSeconds":[600,300],"buildCount":1}},
+    {"id":"R26","steps":[],"expected":{"stardust":0,"totalEffectiveSeconds":0,"materials":0,"plotProgressSeconds":[0]}}
+  ],
+  "additionalExecutableCases":{
+    "kotlin":"app/src/test/java/com/example/studyrpg/core/game/GameEngineTest.kt",
+    "simulator":"app/src/testDebug/java/com/example/studyrpg/debug/deviceSimulator/DeviceSimulatorTest.kt",
+    "coverage":["R04 replay 10 times","R06 reopened occurrence","R07 daily cap 3","R08 parent exclusion","R13 insufficient funds atomicity","R14 lost result same sequence","R15 expired receipt high-water","R16 invalid layout","R20 midnight paused UTC","R28 terminal rejection next sequence"]
+  }
+}

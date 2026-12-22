@@ -1,0 +1,21 @@
+{
+  "protocol": {"major": 1, "minor": 0},
+  "messageId": "d049a49a-a754-3894-afe7-f14d74026fef",
+  "type": "ABANDON_COMMAND",
+  "deviceId": "device-example-01",
+  "worldId": "world-example-01",
+  "worldEpoch": 1,
+  "payload": {
+    "commandId": "99999999-9999-4999-8999-999999999999",
+    "commandSeq": 7,
+    "controllerId": "controller-example-01",
+    "worldId": "world-example-01",
+    "worldEpoch": 1,
+    "expectedRevision": 18,
+    "rulesVersion": 1,
+    "kind": "BUY_DECOR",
+    "targetId": "path_light",
+    "placements": [],
+    "isLeaf": false
+  }
+}

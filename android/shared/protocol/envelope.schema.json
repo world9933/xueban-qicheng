@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:studypal:protocol:1:envelope",
+  "title": "StudyPal protocol v1 envelope; FOCUS_V1 contract; 8192 UTF-8 bytes maximum",
+  "type": "object",
+  "required": ["protocol", "messageId", "type", "payload"],
+  "properties": {
+    "protocol": {"type":"object", "required":["major","minor"], "properties":{"major":{"const":1},"minor":{"type":"integer","minimum":0}},"additionalProperties":false},
+    "messageId": {"type":"string","format":"uuid"},
+    "type": {"enum":["HELLO","HELLO_RESULT","SET_CLIENT_CAPABILITIES","CLIENT_CAPABILITIES_RESULT","TIME_SYNC","TIME_SYNC_RESULT","TASK_QUEUE_STAGE","TASK_QUEUE_STAGE_RESULT","TASK_QUEUE_COMMIT","TASK_QUEUE_COMMIT_RESULT","GET_SESSION_STATE","SESSION_STATE","GET_EVENTS","EVENTS_PAGE","EVENTS_PAGE_CHUNK","ACK_EVENTS","ACK_RESULT","GET_TASK_COMPLETIONS","TASK_COMPLETIONS_PAGE","ACK_TASK_COMPLETIONS","TASK_COMPLETIONS_ACK_RESULT","GET_WORLD","WORLD_SNAPSHOT","WORLD_SNAPSHOT_PAGE","WORLD_COMMAND","ABANDON_COMMAND","COMMAND_RESULT","GET_COMMAND_STATUS","COMMAND_STATUS","TASK_COMPLETION_REQUEST","TASK_COMPLETION_RESULT","SETTINGS_UPDATE","SETTINGS_RESULT","ERROR"]},
+    "deviceId": {"type":["string","null"],"minLength":1},
+    "worldId": {"type":["string","null"],"minLength":1},
+    "worldEpoch": {"type":["integer","null"],"minimum":1},
+    "payload": {"type":"object"}
+  },
+  "allOf": [
+    {"if":{"properties":{"type":{"not":{"const":"HELLO"}}}},"then":{"required":["deviceId","worldId","worldEpoch"],"properties":{"deviceId":{"type":"string"},"worldId":{"type":"string"},"worldEpoch":{"type":"integer"}}}},
+    {"if":{"properties":{"type":{"enum":["HELLO","GET_SESSION_STATE"]}}},"then":{"properties":{"payload":{"$ref":"#/$defs/emptyPayload"}}}},
+    {"if":{"properties":{"type":{"const":"ERROR"}}},"then":{"properties":{"payload":{"$ref":"#/$defs/focusProtocolError"}}}},
+    {"if":{"properties":{"type":{"enum":["WORLD_COMMAND","ABANDON_COMMAND"]}}},"then":{"properties":{"payload":{"$ref":"world-command.schema.json"}}}},
+    {"if":{"properties":{"type":{"const":"EVENTS_PAGE"}}},"then":{"properties":{"payload":{"$ref":"events-page.schema.json"}}}},
+    {"if":{"properties":{"type":{"enum":["WORLD_SNAPSHOT_PAGE","EVENTS_PAGE_CHUNK"]}}},"then":{"properties":{"payload":{"$ref":"snapshot-chunk.schema.json"}}}}
+  ],
+  "$defs": {
+    "emptyPayload": {"type":"object","maxProperties":0,"additionalProperties":false},
+    "focusProtocolError": {
+      "type":"object",
+      "required":["code","detail","retryable"],
+      "properties":{"code":{"type":"string"},"detail":{"type":"string"},"retryable":{"type":"boolean"}},
+      "additionalProperties":false
+    }
+  },
+  "$comment": "FOCUS_V1 maps HELLO, TIME_SYNC, TASK_QUEUE_STAGE, TASK_QUEUE_COMMIT, GET_SESSION_STATE, GET_EVENTS and ACK_EVENTS to their paired result types. Fragment headers are 12 bytes: msgSeq uint32 LE, partIndex uint16 LE, partCount uint16 LE, totalUtf8Bytes uint32 LE, then UTF-8 JSON bytes.",
+  "additionalProperties": true
+}

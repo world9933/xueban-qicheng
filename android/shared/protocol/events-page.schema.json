@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:studypal:protocol:1:events-page",
+  "type":"object","required":["fromSeq","toSeq","events","more","worldRevision"],
+  "properties":{
+    "fromSeq":{"type":"integer","minimum":1},"toSeq":{"type":"integer","minimum":0},
+    "more":{"type":"boolean"},"worldRevision":{"type":"integer","minimum":0},
+    "events":{"type":"array","maxItems":20,"items":{
+      "type":"object","required":["eventId","eventSeq","worldId","worldEpoch","worldRevision","kind","rulesVersion","clockQuality","payload"],
+      "properties":{
+        "eventId":{"type":"string","format":"uuid"},"eventSeq":{"type":"integer","minimum":1},
+        "worldId":{"type":"string"},"worldEpoch":{"type":"integer","minimum":1},"worldRevision":{"type":"integer","minimum":0},
+        "kind":{"type":"string"},"sessionId":{"type":["string","null"]},"occurredAt":{"type":["integer","null"],"minimum":0},
+        "rulesVersion":{"type":"integer","minimum":1},"clockQuality":{"enum":["SYNCED","ESTIMATED","UNKNOWN"]},"payload":{"type":"object"}
+      }
+    }}
+  }
+}

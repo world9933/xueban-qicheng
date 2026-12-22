@@ -1,0 +1,13 @@
+{
+  "rulesVersion": 6,
+  "contentVersion": 6,
+  "energyUnitsPerPoint": 120,
+  "focus": {"ordinaryEnergyPerMinute": 1.0, "verifiedEnergyPerMinute": 1.5, "verifiedSecondsPerCrystal": 1500},
+  "encounters": {"ordinarySecondsPerSlot": 1500, "encounterProbability": 0.20, "crystalGivenEncounter": 0.20, "overallCrystalClueProbability": 0.04, "maxCrystalsPerClue": 1},
+  "exchange": {"crystals": 1, "energy": 15, "reverseAllowed": false},
+  "survey": {"asteroidBaseSeconds": 300, "planetBaseSeconds": 1800, "realHourThresholds": [4,20,60,150,300], "multipliers": [1,1.5,2,3,4,6], "upgradeEnergy": [30,60,120,240,480], "buildMinutes": [1,5,15,30,60], "sectorsPerGalaxy": 96, "arms": 4},
+  "goals": [{"id":"beacon_calibration","seconds":1500,"lockedOnly":false},{"id":"sample_restoration","seconds":3600,"lockedOnly":false},{"id":"signal_analysis","seconds":5400,"lockedOnly":false},{"id":"deep_echo","seconds":9000,"lockedOnly":true}],
+  "base": {"initialBlocks":4,"maximumBlocks":12,"buildingStages":3,"surveyLevels":6},
+  "hardware": {"width":800,"height":480,"minimumTouchLogicalPixels":48},
+  "notes": "Human-readable hardware reference. Kotlin V6Rules/V6Content/V6Universe are the authoritative product implementations; changes require versioning and compatibility checks."
+}

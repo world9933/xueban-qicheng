@@ -1,0 +1,14 @@
+{
+  "protocolVersion": "1.0",
+  "byteOrder": "little-endian",
+  "vectors": [
+    {"name":"single-ascii", "mtu":23, "msgSeq":1, "bodyUtf8":"abc", "framesHex":["010000000000010003000000616263"]},
+    {"name":"two-parts-mtu23", "mtu":23, "msgSeq":16909060, "bodyUtf8":"123456789", "framesHex":["0403020100000200090000003132333435363738","04030201010002000900000039"]},
+    {"name":"unicode-exact-eight-bytes", "mtu":23, "msgSeq":4294967295, "bodyUtf8":"你A🌱", "framesHex":["ffffffff0000010008000000e4bda041f09f8cb1"]}
+  ],
+  "negativeVectors": [
+    {"name":"index-out-of-range", "frameHex":"01000000010001000100000061", "expected":"INVALID_PART_INDEX"},
+    {"name":"oversized-unsigned-length", "frameHex":"0100000000000100ffffffff61", "expected":"INVALID_MESSAGE_LENGTH"},
+    {"name":"no-payload", "frameHex":"010000000000010001000000", "expected":"INVALID_FRAME_LENGTH"}
+  ]
+}

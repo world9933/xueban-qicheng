@@ -1,0 +1,55 @@
+{
+  "contractVersion": 1,
+  "protocol": {"major": 1, "minor": 1},
+  "capability": "taskCompletionRequests",
+  "messagePairs": {
+    "SET_CLIENT_CAPABILITIES": "CLIENT_CAPABILITIES_RESULT",
+    "GET_TASK_COMPLETIONS": "TASK_COMPLETIONS_PAGE",
+    "ACK_TASK_COMPLETIONS": "TASK_COMPLETIONS_ACK_RESULT"
+  },
+  "limits": {
+    "pendingCapacity": 20,
+    "maxGetItems": 10,
+    "maxAckReceipts": 10,
+    "maxMessageBytes": 8192,
+    "maxReceiptMessageUtf8Bytes": 191,
+    "maxIdentifierBytes": 79,
+    "minWorldEpoch": 1,
+    "minSyncedCreatedAtUtc": 1,
+    "maxSafeInteger": 9007199254740991
+  },
+  "completionRequestFields": [
+    "schemaVersion", "eventId", "deviceId", "worldId", "worldEpoch",
+    "taskId", "occurrenceId", "taskRevision", "completionVersion",
+    "createdAtUtc", "clockQuality", "bootId"
+  ],
+  "receiptFields": ["eventId", "status", "message"],
+  "receiptStatuses": ["APPLIED", "ALREADY_COMPLETED", "CONFLICT", "DELETED"],
+  "errorCodes": {
+    "INVALID_CLIENT_CAPABILITIES": {"retryable": false},
+    "CLIENT_CAPABILITIES_REQUIRED": {"retryable": true},
+    "INVALID_TASK_COMPLETION_REQUEST": {"retryable": false},
+    "INVALID_TASK_COMPLETION_ACK": {"retryable": false},
+    "TASK_COMPLETION_NOT_SERVED": {"retryable": true},
+    "TASK_COMPLETION_ACK_CONFLICT": {"retryable": false},
+    "MESSAGE_TOO_LARGE": {"retryable": false},
+    "STORAGE_FULL": {"retryable": true}
+  },
+  "localOutcomes": {
+    "COMPLETION_QUEUE_FULL": "Reject item 21 without overwriting durable data",
+    "TASK_COMPLETION_ID_CONFLICT": "App stores no ACK when one eventId has different immutable request content"
+  },
+  "paging": {
+    "order": "oldest-first",
+    "cursor": false,
+    "repeatBeforeAck": "same-page",
+    "skipOversizedOldest": false,
+    "maxBytesScope": "canonical-response-envelope-utf8"
+  },
+  "ack": {
+    "prevalidateWholeBatch": true,
+    "responseAfterAllDurable": true,
+    "acknowledgedIdsOrder": "request-order",
+    "idempotencyContent": ["eventId", "status", "message"]
+  }
+}
