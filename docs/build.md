@@ -2,7 +2,7 @@
 
 ## Android
 
-采用 Kotlin、Jetpack Compose、Room、Gradle 9.2.1 和 Android SDK 36.1。使用 Android Studio 打开 [android](../android)，在本机设置 SDK 路径和兼容的 JDK。可在工程目录执行以下命令。
+采用 Kotlin、Jetpack Compose、Room、Gradle 9.2.1 和 Android SDK 36.1。使用 Android Studio 打开 [android](../android)，在本机设置 SDK 路径并选用 JDK 21。可在工程目录执行以下命令。
 
 ~~~powershell
 .\gradlew.bat testDebugUnitTest assembleDebug
