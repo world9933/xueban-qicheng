@@ -1,5 +1,15 @@
 # 构建和验证
 
+## 本次复核结果
+
+| 部分 | 结果 |
+| --- | --- |
+| Android | 已构建调试 APK。39 个测试类共 339 项单元测试通过 |
+| ESP32-S3 | 使用 ESP-IDF 5.4 编译通过，应用镜像大小为 5,364,784 字节 |
+| 终端交互 | 触摸手势测试 27 项全部通过，LVGL 渲染了 6 张 800 × 480 的示例界面 |
+
+本次在 Windows 上运行。Gradle 的测试进程未能加载启动类，改用 JUnitCore 直接运行 Gradle 编译出的测试类，沿用相同的依赖。上述结果来自电脑上的构建和测试，未重新烧录设备、连接手机或试装外壳。
+
 ## Android
 
 采用 Kotlin、Jetpack Compose、Room、Gradle 9.2.1 和 Android SDK 36.1。使用 Android Studio 打开 [android](../android)，在本机设置 SDK 路径并选用 JDK 21。可在工程目录执行以下命令。
